@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ЛИНИЯ — ателье пошива и ремонта одежды, Красноярск</title>
+<meta name="description" content="Ателье ЛИНИЯ: пошив по меркам, подгонка, ремонт одежды. Тимирязева, 24. Запись по телефону.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F4EFE7;
+  --paper-2:#EAE2D6;
+  --ink:#211E1B;
+  --muted:#6E6559;
+  --accent:#A6402D;
+  --rule:rgba(33,30,27,.18);
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Inter',-apple-system,Segoe UI,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-weight:300;font-size:17px;line-height:1.7;
+  overflow-x:hidden;-webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%}
+a{color:inherit}
+
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(20px,5vw,72px)}
+
+/* ШАПКА */
+header{
+  display:flex;align-items:baseline;justify-content:space-between;
+  padding:30px 0;border-bottom:1px solid var(--rule);
+  gap:20px;flex-wrap:wrap;
+}
+.logo{
+  font-family:var(--serif);font-size:26px;font-weight:600;
+  letter-spacing:.32em;text-transform:uppercase;text-decoration:none;
+}
+nav{display:flex;gap:clamp(16px,3vw,38px);flex-wrap:wrap}
+nav a{
+  text-decoration:none;font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--muted);transition:color .2s;
+}
+nav a:hover{color:var(--ink)}
+
+/* ГЕРОЙ — журнальный разворот */
+.hero{
+  display:grid;gap:clamp(28px,5vw,64px);
+  padding:clamp(48px,8vw,110px) 0 clamp(40px,6vw,80px);
+  align-items:end;
+}
+@media(min-width:900px){.hero{grid-template-columns:7fr 5fr}}
+.hero__kicker{
+  font-size:11px;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--accent);margin:0 0 clamp(20px,3vw,36px);
+  display:flex;align-items:center;gap:14px;
+}
+.hero__kicker::after{content:"";flex:1;height:1px;background:var(--rule);max-width:120px}
+h1{
+  font-family:var(--serif);font-weight:300;
+  font-size:clamp(3rem,7.4vw,6.6rem);
+  line-height:.94;letter-spacing:-.015em;
+  margin:0;
+}
+h1 em{font-style:italic;color:var(--accent)}
+.hero__text{max-width:24em}
+.hero__text p{color:var(--muted);margin:0 0 20px;font-size:16.5px}
+.hero__text p:first-child{font-size:18px;color:var(--ink)}
+.hero__meta{
+  display:flex;gap:26px;flex-wrap:wrap;
+  padding-top:24px;border-top:1px solid var(--rule);
+  font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+}
+
+/* ШИРОКОЕ ФОТО */
+.plate{margin:0 0 clamp(60px,9vw,120px);position:relative}
+.plate img{
+  width:100%;height:clamp(300px,48vw,620px);object-fit:cover;object-position:center 38%;
+  filter:saturate(.9) contrast(1.02);
+}
+.plate figcaption{
+  display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  padding:14px 0 0;font-size:11.5px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--muted);
+}
+
+/* ВСТУПЛЕНИЕ */
+.intro{
+  display:grid;gap:clamp(24px,4vw,60px);
+  margin-bottom:clamp(60px,9vw,110px);
+}
+@media(min-width:860px){.intro{grid-template-columns:4fr 7fr}}
+.intro__label{
+  font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--muted);
+  writing-mode:vertical-rl;transform:rotate(180deg);justify-self:start;
+}
+@media(max-width:859px){.intro__label{writing-mode:horizontal-tb;transform:none}}
+.intro p{
+  font-family:var(--serif);font-size:clamp(1.35rem,2.4vw,1.9rem);
+  line-height:1.45;font-weight:300;margin:0 0 22px;
+}
+.intro p.small{font-family:var(--sans);font-size:16px;line-height:1.75;color:var(--muted)}
+
+/* УСЛУГИ */
+.services{margin-bottom:clamp(60px,9vw,110px)}
+.services h2{
+  font-family:var(--serif);font-weight:400;
+  font-size:clamp(1.9rem,3.6vw,2.8rem);margin:0 0 8px;line-height:1.1;
+}
+.services .sub{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0 0 clamp(28px,4vw,48px)}
+.list{border-top:1px solid var(--rule)}
+.item{
+  display:grid;grid-template-columns:1fr auto;gap:20px 30px;
+  padding:clamp(20px,3vw,30px) 0;border-bottom:1px solid var(--rule);
+  align-items:baseline;
+}
+@media(min-width:760px){
+  .item{grid-template-columns:44px 1fr 200px auto}
+  .item__n{display:block}
+}
+.item__n{font-family:var(--serif);font-size:15px;color:var(--accent)}
+.item h3{
+  font-family:var(--serif);font-weight:400;font-size:clamp(1.3rem,2.2vw,1.65rem);
+  margin:0;line-height:1.2;
+}
+.item p{margin:6px 0 0;font-size:15px;color:var(--muted);line-height:1.55}
+.item__price{
+  font-family:var(--serif);font-size:1.35rem;text-align:right;
+  white-space:nowrap;font-variant-numeric:tabular-nums;
+}
+
+/* ДВА ФОТО */
+.duo{
+  display:grid;gap:clamp(14px,2vw,24px);
+  margin-bottom:clamp(60px,9vw,110px);
+}
+@media(min-width:760px){.duo{grid-template-columns:1fr 1fr}}
+.duo figure{margin:0}
+.duo img{width:100%;height:clamp(280px,38vw,520px);object-fit:cover}
+.duo figcaption{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);padding-top:10px}
+
+/* ЦИТАТА */
+.quote{
+  border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  padding:clamp(48px,8vw,96px) 0;
+  margin-bottom:clamp(60px,9vw,110px);
+  display:grid;gap:24px;
+}
+@media(min-width:860px){.quote{grid-template-columns:1fr 6fr}}
+.quote__mark{font-family:var(--serif);font-size:80px;line-height:.6;color:var(--accent)}
+blockquote{
+  margin:0;font-family:var(--serif);font-weight:300;font-style:italic;
+  font-size:clamp(1.4rem,2.7vw,2.15rem);line-height:1.4;
+}
+.quote cite{
+  display:block;margin-top:22px;font-family:var(--sans);font-style:normal;
+  font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);
+}
+
+/* КОНТАКТЫ */
+.contact{
+  display:grid;gap:clamp(28px,5vw,64px);
+  padding-bottom:clamp(50px,8vw,90px);
+}
+@media(min-width:860px){.contact{grid-template-columns:1fr 1fr}}
+.contact h2{
+  font-family:var(--serif);font-weight:400;
+  font-size:clamp(2rem,4.4vw,3.2rem);line-height:1.05;margin:0 0 22px;
+}
+.contact p{color:var(--muted);margin:0 0 28px;max-width:26em}
+.btn{
+  display:inline-block;padding:16px 34px;text-decoration:none;
+  background:var(--ink);color:var(--paper);
+  font-size:12px;letter-spacing:.2em;text-transform:uppercase;
+  transition:.25s;
+}
+.btn:hover{background:var(--accent)}
+.btn--ghost{background:transparent;color:var(--ink);border:1px solid var(--ink);margin-left:10px}
+.btn--ghost:hover{background:var(--ink);color:var(--paper)}
+dl.facts{margin:0;border-top:1px solid var(--rule)}
+dl.facts div{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--rule);font-size:15px}
+dl.facts dt{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+dl.facts dd{margin:0}
+dl.facts a{text-decoration:none;border-bottom:1px solid rgba(166,64,45,.45)}
+dl.facts a:hover{border-color:var(--accent)}
+
+footer{border-top:1px solid var(--rule);padding:26px 0;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <a class="logo" href="#top">Линия</a>
+    <nav>
+      <a href="#services">Услуги</a>
+      <a href="#about">О нас</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="top">
+    <div>
+      <p class="hero__kicker">Ателье · Красноярск · с 2014</p>
+      <h1>Одежда<br>по вашей<br><em>мерке</em></h1>
+    </div>
+    <div class="hero__text">
+      <p>Шьём и подгоняем так, чтобы вещь сидела по фигуре, а не «примерно».</p>
+      <p>Пальто, брюки, платья, школьная форма, ремонт и перелицовка. Работаем с тканями клиента и подбираем свои.</p>
+      <div class="hero__meta">
+        <span>Тимирязева, 24</span>
+        <span>Пн–Пт 9:00–17:00</span>
+      </div>
+    </div>
+  </section>
+
+  <figure class="plate">
+    <img src="img/a2.jpg" alt="Ателье за работой: крой и подгонка по фигуре" width="1000" height="1250">
+    <figcaption><span>Примерка — половина результата</span><span>Фото ателье</span></figcaption>
+  </figure>
+
+  <section class="intro" id="about">
+    <div class="intro__label">О мастерской</div>
+    <div>
+      <p>Хорошая вещь — это не бренд на ярлыке, а посадка. Мы начинаем с мерок и разговора: как вы двигаетесь, что носите под низ, сколько времени готовы ждать.</p>
+      <p class="small">В ателье два мастера и один закройщик. Поэтому мы не берём всё подряд и не обещаем «завтра». Средний срок пошива — две недели, сложные изделия — до месяца. Ремонт и подгонка чаще всего готовы за три дня.</p>
+      <p class="small">Мы работаем с шерстью, льном, хлопком и костюмными тканями. Если ткань скользит или тянется, скажем об этом до раскроя, а не после.</p>
+    </div>
+  </section>
+
+  <section class="services" id="services">
+    <h2>Услуги и цены</h2>
+    <p class="sub">Стоимость — за работу, без ткани</p>
+    <div class="list">
+      <div class="item">
+        <span class="item__n">01</span>
+        <div><h3>Пошив по индивидуальным меркам</h3><p>Платье, брюки, юбка, пальто, жакет. Две примерки включены.</p></div>
+        <p class="item__price">от 6 500 ₽</p>
+      </div>
+      <div class="item">
+        <span class="item__n">02</span>
+        <div><h3>Подгонка по фигуре</h3><p>Ушить, укоротить, перешить вытачки. Готово за 2–3 дня.</p></div>
+        <p class="item__price">от 900 ₽</p>
+      </div>
+      <div class="item">
+        <span class="item__n">03</span>
+        <div><h3>Ремонт одежды</h3><p>Молнии, подкладка, швы, манжеты, замена пуговиц и фурнитуры.</p></div>
+        <p class="item__price">от 400 ₽</p>
+      </div>
+      <div class="item">
+        <span class="item__n">04</span>
+        <div><h3>Перелицовка</h3><p>Новая жизнь любимому пальто: перекрой, замена подкладки, отделка.</p></div>
+        <p class="item__price">от 4 200 ₽</p>
+      </div>
+      <div class="item">
+        <span class="item__n">05</span>
+        <div><h3>Школьная и форменная форма</h3><p>Пошив и подгонка на весь класс, скидка от пяти изделий.</p></div>
+        <p class="item__price">от 3 800 ₽</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="duo">
+    <figure>
+      <img src="img/a1.jpg" alt="Готовое изделие после пошива" width="900" height="1200" loading="lazy">
+      <figcaption>Изделие после второй примерки</figcaption>
+    </figure>
+    <figure>
+      <img src="img/a3.jpg" alt="Детали кроя и отделки" width="1000" height="1000" loading="lazy">
+      <figcaption>Ручная отделка, не машинная строчка</figcaption>
+    </figure>
+  </div>
+
+  <section class="quote">
+    <div class="quote__mark">“</div>
+    <div>
+      <blockquote>Платье должно сидеть так, чтобы вы о нём забыли через десять минут. Всё остальное — вопрос кроя.</blockquote>
+      <cite>Нина, закройщик ателье «Линия»</cite>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div>
+      <h2>Приходите<br>с вещью или идеей</h2>
+      <p>Лучше всего — записаться заранее: примерка занимает 30–40 минут, и мы не хотим, чтобы вы ждали.</p>
+      <a class="btn" href="tel:+79233493861">Позвонить</a>
+      <a class="btn btn--ghost" href="https://vk.com/" target="_blank" rel="noopener">Написать в ВК</a>
+    </div>
+    <div>
+      <dl class="facts">
+        <div><dt>Адрес</dt><dd>Тимирязева, 24, 1 этаж<br>Красноярск</dd></div>
+        <div><dt>Телефон</dt><dd><a href="tel:+79233493861">+7 923 349-38-61</a></dd></div>
+        <div><dt>Часы</dt><dd>Пн–Пт 9:00–17:00, Сб 9:00–13:00</dd></div>
+        <div><dt>Почта</dt><dd><a href="mailto:atelier@example.ru">atelier@example.ru</a></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <footer>
+    <span>Ателье «Линия»</span>
+    <span>Красноярск, Тимирязева 24</span>
+    <span>2026</span>
+  </footer>
+
+</div>
+</body>
+</html>
