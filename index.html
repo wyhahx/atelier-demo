@@ -222,6 +222,10 @@ footer{border-top:1px solid var(--rule);padding:26px 0;display:flex;flex-wrap:wr
   .lu-hint{display:none;}
 }
 </style>
+
+<style id="uq-atelier-css">
+.uq-line{display:block;width:100%;max-width:240px;height:1px;margin-top:14px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;will-change:transform}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -437,6 +441,38 @@ footer{border-top:1px solid var(--rule);padding:26px 0;display:flex;flex-wrap:wr
   window.addEventListener('scroll', function(){ window.requestAnimationFrame(onProg); }, { passive: true });
   window.addEventListener('resize', onProg);
   onProg();
+})();
+</script>
+
+<script id="uq-atelier-js">
+(function(){
+  var els = document.querySelectorAll('.hero h1, h2');
+  if (!els.length) return;
+  var lines = [];
+  for (var i = 0; i < els.length; i++){
+    var sp = document.createElement('span');
+    sp.className = 'uq-line';
+    sp.setAttribute('aria-hidden', 'true');
+    els[i].appendChild(sp);
+    lines.push(sp);
+  }
+  function tween(sp){
+    var t0 = performance.now();
+    function tick(now){
+      var t = Math.min(1, (now - t0) / 1000);
+      var e = 1 - Math.pow(1 - t, 3);
+      sp.style.transform = 'scaleX(' + e.toFixed(3) + ')';
+      if (t < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  if (!('IntersectionObserver' in window)){ for (var k = 0; k < lines.length; k++) tween(lines[k]); return; }
+  var io = new IntersectionObserver(function(ents){
+    ents.forEach(function(en){
+      if (en.isIntersecting){ tween(en.target); io.unobserve(en.target); }
+    });
+  }, { threshold: 0.35 });
+  for (var j = 0; j < lines.length; j++) io.observe(lines[j]);
 })();
 </script>
 </body>
