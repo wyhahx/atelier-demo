@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ЛИНИЯ — ателье пошива и ремонта одежды, Красноярск</title>
 <meta name="description" content="Ателье ЛИНИЯ: пошив по меркам, подгонка, ремонт одежды. Демо-сайт.">
+<meta name="theme-color" content="#F4EFE7">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --paper:#F4EFE7;
@@ -15,290 +16,626 @@
   --ink:#211E1B;
   --muted:#6E6559;
   --accent:#A6402D;
+  --accent-deep:#8C3324;
   --rule:rgba(33,30,27,.18);
-  --serif:'Cormorant Garamond',Georgia,serif;
-  --sans:'Inter',-apple-system,Segoe UI,sans-serif;
+  --rule-strong:rgba(33,30,27,.34);
+  --serif:'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --sans:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --pad:clamp(20px, 5vw, 72px);
+  --max:1440px;
+  --ease:cubic-bezier(.2,.7,.3,1);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
 body{
   margin:0;background:var(--paper);color:var(--ink);
   font-family:var(--sans);font-weight:300;font-size:17px;line-height:1.7;
-  overflow-x:hidden;-webkit-font-smoothing:antialiased;
+  overflow-x:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
 }
+/* фоновая текстура ткани */
+.bg{position:fixed;inset:-10% 0;z-index:-2;pointer-events:none;background:url("img/atelier-bg.jpg") center/cover no-repeat;opacity:.55;will-change:transform}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg, rgba(244,239,231,.55) 0%, rgba(244,239,231,.78) 45%, rgba(244,239,231,.9) 100%);}
 img{display:block;max-width:100%}
 a{color:inherit}
+p{margin:0}
+h1,h2,h3,figure,blockquote,dl,dd,dt,ol,ul{margin:0;padding:0}
+ol,ul{list-style:none}
+::selection{background:var(--accent);color:#F8F3EB}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.skip{position:fixed;left:16px;top:16px;z-index:200;background:var(--ink);color:var(--paper);padding:12px 18px;font-size:13px;text-decoration:none;transform:translateY(-220%);transition:transform .2s}
+.skip:focus{transform:none}
+.w{display:inline-block;will-change:transform}
 
-.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(20px,5vw,72px)}
+/* Lenis */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto !important}
+.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
 
-/* ШАПКА */
-header{
-  display:flex;align-items:baseline;justify-content:space-between;
-  padding:30px 0;border-bottom:1px solid var(--rule);
-  gap:20px;flex-wrap:wrap;
+/* ---------- ШАПКА ---------- */
+.top{
+  position:fixed;inset:0 0 auto 0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+  padding:22px var(--pad);
+  border-bottom:1px solid transparent;color:var(--ink);
+  transition:background .35s ease, border-color .35s ease, padding .35s ease;
 }
-.logo{
-  font-family:var(--serif);font-size:26px;font-weight:600;
-  letter-spacing:.32em;text-transform:uppercase;text-decoration:none;
-}
-nav{display:flex;gap:clamp(16px,3vw,38px);flex-wrap:wrap}
-nav a{
-  text-decoration:none;font-size:12px;letter-spacing:.18em;text-transform:uppercase;
-  color:var(--muted);transition:color .2s;
-}
-nav a:hover{color:var(--ink)}
+.top.is-scrolled{background:rgba(244,239,231,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom-color:var(--rule);padding-top:14px;padding-bottom:14px}
+.top__bar{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;opacity:0;transition:opacity .35s ease;pointer-events:none}
+.top.is-scrolled .top__bar{opacity:1}
+.logo{font-family:var(--serif);font-size:24px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;text-decoration:none}
+.nav{display:flex;gap:clamp(16px,3vw,38px)}
+.nav a{position:relative;text-decoration:none;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);transition:color .25s}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
+.nav a:hover,.nav a:focus-visible{color:var(--ink)}
+.nav a:hover::after,.nav a:focus-visible::after{transform:scaleX(1);transform-origin:left}
+@media (max-width:760px){.nav a:not(:last-child){display:none}}
 
-/* ГЕРОЙ — журнальный разворот */
-.hero{
-  display:grid;gap:clamp(28px,5vw,64px);
-  padding:clamp(48px,8vw,110px) 0 clamp(40px,6vw,80px);
-  align-items:end;
-}
-@media(min-width:900px){.hero{grid-template-columns:7fr 5fr}}
-.hero__kicker{
-  font-size:11px;letter-spacing:.3em;text-transform:uppercase;
-  color:var(--accent);margin:0 0 clamp(20px,3vw,36px);
-  display:flex;align-items:center;gap:14px;
-}
-.hero__kicker::after{content:"";flex:1;height:1px;background:var(--rule);max-width:120px}
-h1{
-  font-family:var(--serif);font-weight:300;
-  font-size:clamp(3rem,7.4vw,6.6rem);
-  line-height:.94;letter-spacing:-.015em;
-  margin:0;
-}
-h1 em{font-style:italic;color:var(--accent)}
-.hero__text{max-width:24em}
-.hero__text p{color:var(--muted);margin:0 0 20px;font-size:16.5px}
-.hero__text p:first-child{font-size:18px;color:var(--ink)}
-.hero__meta{
-  display:flex;gap:26px;flex-wrap:wrap;
-  padding-top:24px;border-top:1px solid var(--rule);
-  font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
-}
-
-/* ШИРОКОЕ ФОТО */
-.plate{margin:0 0 clamp(60px,9vw,120px);position:relative}
-.plate img{
-  width:100%;height:clamp(300px,48vw,620px);object-fit:cover;object-position:center 38%;
-  filter:saturate(.9) contrast(1.02);
-}
-.plate figcaption{
-  display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
-  padding:14px 0 0;font-size:11.5px;letter-spacing:.16em;
-  text-transform:uppercase;color:var(--muted);
-}
-
-/* ВСТУПЛЕНИЕ */
-.intro{
-  display:grid;gap:clamp(24px,4vw,60px);
-  margin-bottom:clamp(60px,9vw,110px);
-}
-@media(min-width:860px){.intro{grid-template-columns:4fr 7fr}}
-.intro__label{
-  font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--muted);
-  writing-mode:vertical-rl;transform:rotate(180deg);justify-self:start;
-}
-@media(max-width:859px){.intro__label{writing-mode:horizontal-tb;transform:none}}
-.intro p{
-  font-family:var(--serif);font-size:clamp(1.35rem,2.4vw,1.9rem);
-  line-height:1.45;font-weight:300;margin:0 0 22px;
-}
-.intro p.small{font-family:var(--sans);font-size:16px;line-height:1.75;color:var(--muted)}
-
-/* УСЛУГИ */
-.services{margin-bottom:clamp(60px,9vw,110px)}
-.services h2{
-  font-family:var(--serif);font-weight:400;
-  font-size:clamp(1.9rem,3.6vw,2.8rem);margin:0 0 8px;line-height:1.1;
-}
-.services .sub{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0 0 clamp(28px,4vw,48px)}
-.list{border-top:1px solid var(--rule)}
-.item{
-  display:grid;grid-template-columns:1fr auto;gap:20px 30px;
-  padding:clamp(20px,3vw,30px) 0;border-bottom:1px solid var(--rule);
-  align-items:baseline;
-}
-@media(min-width:760px){
-  .item{grid-template-columns:44px 1fr 200px auto}
-  .item__n{display:block}
-}
-.item__n{font-family:var(--serif);font-size:15px;color:var(--accent)}
-.item h3{
-  font-family:var(--serif);font-weight:400;font-size:clamp(1.3rem,2.2vw,1.65rem);
-  margin:0;line-height:1.2;
-}
-.item p{margin:6px 0 0;font-size:15px;color:var(--muted);line-height:1.55}
-.item__price{
-  font-family:var(--serif);font-size:1.35rem;text-align:right;
-  white-space:nowrap;font-variant-numeric:tabular-nums;
+/* ---------- ГЕРОЙ ---------- */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;max-width:var(--max);margin:0 auto;padding:120px var(--pad) clamp(40px,6vw,70px);gap:clamp(28px,5vw,72px)}
+@media (min-width:960px){.hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
+.hero__text{position:relative}
+.kicker{display:inline-flex;align-items:center;gap:14px;font-size:11px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);margin:0 0 clamp(18px,3vw,32px)}
+.kicker::before{content:"";width:40px;height:1px;background:var(--accent)}
+.hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(3.2rem,8.4vw,8.2rem);line-height:.92;letter-spacing:-.015em;margin:0 0 clamp(20px,3vw,36px)}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.hero__lead{max-width:30em;color:var(--muted);margin:0 0 14px;font-size:16.5px}
+.hero__lead--first{color:var(--ink);font-size:18px}
+.hero__meta{display:flex;gap:22px;flex-wrap:wrap;margin-top:clamp(20px,3vw,32px);padding-top:20px;border-top:1px solid var(--rule-strong);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.hero__cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(22px,3.2vw,36px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 30px;text-decoration:none;cursor:pointer;font-family:var(--sans);font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;border:1px solid var(--ink);color:var(--paper);background:var(--ink);transition:background .3s, color .3s, border-color .3s, transform .25s var(--ease)}
+.btn:hover{background:var(--accent);border-color:var(--accent);transform:translateY(-2px)}
+.btn--ghost{background:transparent;color:var(--ink)}
+.btn--ghost:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.hero__media{position:relative;align-self:center;width:100%;max-width:520px;justify-self:end;will-change:transform}
+.hero__frame{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--paper-2);border:1px solid var(--rule-strong);box-shadow:0 30px 60px -30px rgba(33,30,27,.35)}
+.hero__frame::after{content:"";position:absolute;inset:10px;border:1px solid rgba(244,239,231,.55);pointer-events:none;z-index:3}
+.hero__layer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
+.hero__poster{z-index:0}
+.hero__video{z-index:1;opacity:0;transition:opacity .5s ease}
+.hero__video.is-on{opacity:1}
+.hero__fallback{z-index:2;opacity:0;transition:opacity .5s ease}
+.hero__fallback.is-on{opacity:1}
+.hero__cap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:14px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.hero__cap b{font-weight:500;color:var(--accent)}
+.hero__media::before{content:"";position:absolute;left:14px;top:14px;right:-14px;bottom:-14px;border:1px solid var(--rule-strong);pointer-events:none;z-index:-1}
+@media (max-width:959px){
+  .hero{padding-top:104px}
+  .hero__media{max-width:420px;justify-self:start}
+  .hero__media::before{display:none}
+  .hero__frame{aspect-ratio:4/5}
 }
 
-/* ДВА ФОТО */
-.duo{
-  display:grid;gap:clamp(14px,2vw,24px);
-  margin-bottom:clamp(60px,9vw,110px);
-}
-@media(min-width:760px){.duo{grid-template-columns:1fr 1fr}}
-.duo figure{margin:0}
-.duo img{width:100%;height:clamp(280px,38vw,520px);object-fit:cover}
-.duo figcaption{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);padding-top:10px}
+/* ---------- ЛЕНТА ---------- */
+.ribbon{position:relative;z-index:0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);overflow:hidden;background:rgba(234,226,214,.72)}
+.ribbon__track{display:flex;width:max-content;will-change:transform}
+.ribbon__inner{--rgap:clamp(22px,3vw,46px);display:flex;align-items:center;gap:var(--rgap);white-space:nowrap;flex:none;padding:clamp(14px,1.6vw,20px) 0 clamp(14px,1.6vw,20px) var(--rgap);font-family:var(--serif);font-style:italic;font-size:clamp(1.15rem,1.9vw,1.6rem);color:rgba(33,30,27,.82)}
+.ribbon__inner i{font-style:normal;color:var(--accent);font-size:.7em}
 
-/* ЦИТАТА */
-.quote{
-  border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
-  padding:clamp(48px,8vw,96px) 0;
-  margin-bottom:clamp(60px,9vw,110px);
-  display:grid;gap:24px;
-}
-@media(min-width:860px){.quote{grid-template-columns:1fr 6fr}}
-.quote__mark{font-family:var(--serif);font-size:80px;line-height:.6;color:var(--accent)}
-blockquote{
-  margin:0;font-family:var(--serif);font-weight:300;font-style:italic;
-  font-size:clamp(1.4rem,2.7vw,2.15rem);line-height:1.4;
-}
-.quote cite{
-  display:block;margin-top:22px;font-family:var(--sans);font-style:normal;
-  font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);
+/* ---------- СЕКЦИИ ---------- */
+.sec{position:relative;padding:clamp(64px,9vw,130px) var(--pad)}
+.sec__inner{max-width:var(--max);margin:0 auto}
+.sec__head{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(12px,2vw,28px);align-items:end;margin-bottom:clamp(26px,4vw,56px)}
+.sec__head .kicker{grid-column:1/5;margin-bottom:0}
+.sec__head h2{grid-column:5/10;font-family:var(--serif);font-weight:400;font-size:clamp(2.1rem,4.6vw,4.2rem);line-height:1.02;letter-spacing:-.01em}
+.sec__head h2 em{font-style:italic;color:var(--accent)}
+.sec__note{grid-column:10/13;justify-self:end;text-align:right;max-width:20em;font-size:15px;color:var(--muted);line-height:1.55}
+@media (max-width:900px){
+  .sec__head{grid-template-columns:1fr}
+  .sec__head .kicker,.sec__head h2,.sec__note{grid-column:1/-1;justify-self:start;text-align:left}
 }
 
-/* КОНТАКТЫ */
-.contact{
-  display:grid;gap:clamp(28px,5vw,64px);
-  padding-bottom:clamp(50px,8vw,90px);
-}
-@media(min-width:860px){.contact{grid-template-columns:1fr 1fr}}
-.contact h2{
-  font-family:var(--serif);font-weight:400;
-  font-size:clamp(2rem,4.4vw,3.2rem);line-height:1.05;margin:0 0 22px;
-}
-.contact p{color:var(--muted);margin:0 0 28px;max-width:26em}
-.btn{
-  display:inline-block;padding:16px 34px;text-decoration:none;
-  background:var(--ink);color:var(--paper);
-  font-size:12px;letter-spacing:.2em;text-transform:uppercase;
-  transition:.25s;
-}
-.btn:hover{background:var(--accent)}
-.btn--ghost{background:transparent;color:var(--ink);border:1px solid var(--ink);margin-left:10px}
-.btn--ghost:hover{background:var(--ink);color:var(--paper)}
-dl.facts{margin:0;border-top:1px solid var(--rule)}
-dl.facts div{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--rule);font-size:15px}
-dl.facts dt{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);padding-top:3px}
-dl.facts dd{margin:0}
-dl.facts a{text-decoration:none;border-bottom:1px solid rgba(166,64,45,.45)}
-dl.facts a:hover{border-color:var(--accent)}
+/* ---------- О МАСТЕРСКОЙ ---------- */
+.about{display:grid;gap:clamp(22px,4vw,60px);padding-top:clamp(56px,8vw,110px)}
+@media (min-width:860px){.about{grid-template-columns:200px minmax(0,1fr)}}
+.about__label{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);writing-mode:vertical-rl;transform:rotate(180deg);justify-self:start}
+@media (max-width:859px){.about__label{writing-mode:horizontal-tb;transform:none}}
+.about p{font-family:var(--serif);font-size:clamp(1.35rem,2.3vw,1.95rem);line-height:1.42;font-weight:300;margin:0 0 24px;max-width:32em}
+.about p.small{font-family:var(--sans);font-size:16px;line-height:1.75;color:var(--muted);max-width:56em}
+.about p:first-child::first-letter{font-size:1.6em;color:var(--accent);font-style:italic;padding-right:.04em}
 
-footer{border-top:1px solid var(--rule);padding:26px 0;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+/* ---------- УСЛУГИ ---------- */
+.srv{border-top:1px solid var(--rule-strong)}
+.srv__row{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:clamp(14px,3vw,40px);align-items:baseline;padding:clamp(20px,2.8vw,32px) 0;border-bottom:1px solid var(--rule);transition:background .35s ease,padding .35s var(--ease)}
+.srv__row:hover{background:linear-gradient(90deg, rgba(166,64,45,.08), rgba(166,64,45,0) 62%);padding-left:clamp(8px,1.4vw,18px)}
+.srv__n{font-family:var(--serif);font-size:16px;color:var(--accent);font-variant-numeric:tabular-nums}
+.srv__t{font-family:var(--serif);font-weight:400;font-size:clamp(1.4rem,2.4vw,2rem);line-height:1.15;margin:0 0 6px}
+.srv__d{font-size:15px;color:var(--muted);line-height:1.55;max-width:42em}
+.srv__price{font-family:var(--serif);font-size:clamp(1.3rem,2.2vw,1.85rem);line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink)}
+.srv__price small{font-family:var(--sans);font-size:10.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-right:8px;vertical-align:middle}
+@media (max-width:560px){
+  .srv__row{grid-template-columns:32px 1fr;row-gap:8px}
+  .srv__price{grid-column:2;justify-self:start}
+}
 
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+/* ---------- ПЛАШКА И ГАЛЕРЕЯ ---------- */
+.plate{margin:0;position:relative}
+.plate__fig{position:relative;overflow:hidden;border:1px solid var(--rule-strong);background:var(--paper-2);will-change:clip-path}
+.plate__fig img{width:100%;height:clamp(260px,44vw,560px);object-fit:cover;will-change:transform}
+.plate figcaption{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:14px 0 0;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.duo{display:grid;gap:clamp(14px,2.4vw,28px);margin-top:clamp(20px,3vw,40px)}
+@media (min-width:760px){.duo{grid-template-columns:1fr 1fr}}
+.duo figure{margin:0;position:relative;overflow:hidden;border:1px solid var(--rule-strong);background:var(--paper-2);will-change:clip-path}
+.duo img{width:100%;height:clamp(280px,38vw,520px);object-fit:cover;transition:transform 1.2s var(--ease);will-change:transform}
+.duo figure:hover img{transform:scale(1.035)}
+.duo figcaption{position:absolute;left:0;bottom:0;right:0;padding:14px 16px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--paper);background:linear-gradient(0deg, rgba(33,30,27,.62), rgba(33,30,27,0));z-index:2}
+
+/* ---------- ЦИТАТА + ФОТО ---------- */
+.quote-sec{background:rgba(234,226,214,.55);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.quote-grid{display:grid;gap:clamp(26px,5vw,72px);align-items:center}
+@media (min-width:900px){.quote-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+.quote-grid figure{margin:0;position:relative;overflow:hidden;border:1px solid var(--rule-strong);will-change:clip-path}
+.quote-grid figure img{width:100%;aspect-ratio:4/5;object-fit:cover;will-change:transform}
+.quote-grid figcaption{padding-top:12px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.quote__mark{font-family:var(--serif);font-size:clamp(70px,8vw,110px);line-height:.6;color:var(--accent);display:block;margin-bottom:clamp(8px,1.4vw,16px);will-change:transform}
+.quote blockquote{margin:0;font-family:var(--serif);font-weight:300;font-style:italic;font-size:clamp(1.5rem,2.9vw,2.4rem);line-height:1.38}
+.quote cite{display:block;margin-top:24px;font-family:var(--sans);font-style:normal;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+
+/* ---------- ЗАПИСЬ ---------- */
+.book{background:transparent}
+.book-grid{display:grid;gap:clamp(26px,5vw,72px)}
+@media (min-width:900px){.book-grid{grid-template-columns:minmax(0,7fr) minmax(0,4fr)}}
+.book__body h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.1rem,4.4vw,3.6rem);line-height:1.04;margin:0 0 20px}
+.book__body h2 em{font-style:italic;color:var(--accent)}
+.book__lead{max-width:30em;color:var(--muted);margin:0 0 28px}
+.facts{border-top:1px solid var(--rule-strong)}
+.facts div{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:15px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.facts dt{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.facts dd{margin:0}
+.book__fig{position:relative;overflow:hidden;border:1px solid var(--rule-strong);align-self:start;will-change:clip-path}
+.book__fig img{width:100%;aspect-ratio:3/4;object-fit:cover}
+@media (max-width:899px){.book__fig{max-width:420px}}
+
+/* ---------- ФУТЕР ---------- */
+.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding:26px var(--pad);border-top:1px solid var(--rule);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.foot__mark{font-family:var(--serif);font-weight:600;font-size:14px;letter-spacing:.26em;color:var(--ink)}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="bg" aria-hidden="true"></div>
+<a class="skip" href="#main">Перейти к содержанию</a>
 
-  <header>
-    <a class="logo" href="#top">Линия</a>
-    <nav>
-      <a href="#services">Услуги</a>
-      <a href="#about">О нас</a>
-      <a href="#contact">Запись</a>
-    </nav>
-  </header>
+<header class="top" id="top">
+  <a class="logo" href="#top" aria-label="Ателье Линия — наверх">Линия</a>
+  <nav class="nav" aria-label="Разделы страницы">
+    <a href="#about">О мастерской</a>
+    <a href="#services">Услуги</a>
+    <a href="#contact">Запись</a>
+  </nav>
+  <span class="top__bar" aria-hidden="true"></span>
+</header>
 
-  <section class="hero" id="top">
-    <div>
-      <p class="hero__kicker">Ателье · Красноярск · с 2014</p>
-      <h1>Одежда<br>по вашей<br><em>мерке</em></h1>
-    </div>
+<main id="main">
+
+  <section class="hero" id="top-hero" aria-label="Ателье Линия — пошив по вашей мерке">
     <div class="hero__text">
-      <p>Шьём и подгоняем так, чтобы вещь сидела по фигуре, а не «примерно».</p>
-      <p>Пальто, брюки, платья, школьная форма, ремонт и перелицовка. Работаем с тканями клиента и подбираем свои.</p>
-      <div class="hero__meta">
+      <p class="kicker" data-enter>Ателье · Красноярск · с 2014</p>
+      <h1>
+        <span class="hero__line" data-enter>Одежда</span><br>
+        <span class="hero__line" data-enter>по вашей</span><br>
+        <em class="hero__line" data-enter>мерке</em>
+      </h1>
+      <p class="hero__lead hero__lead--first" data-enter>Шьём и подгоняем так, чтобы вещь сидела по фигуре, а не «примерно».</p>
+      <p class="hero__lead" data-enter>Пальто, брюки, платья, школьная форма, ремонт и перелицовка. Работаем с тканями клиента и подбираем свои.</p>
+      <div class="hero__cta" data-enter>
+        <a class="btn" href="#services">Услуги и цены</a>
+        <a class="btn btn--ghost" href="#contact">Записаться</a>
+      </div>
+      <div class="hero__meta" data-enter>
         <span>Индивидуальный пошив</span>
         <span>Демо-сайт</span>
       </div>
     </div>
-  </section>
 
-  <figure class="plate">
-    <img src="img/a2.jpg" alt="Ателье за работой: крой и подгонка по фигуре" width="1000" height="1250">
-    <figcaption><span>Примерка — половина результата</span><span>Фото ателье</span></figcaption>
-  </figure>
-
-  <section class="intro" id="about">
-    <div class="intro__label">О мастерской</div>
-    <div>
-      <p>Хорошая вещь — это не бренд на ярлыке, а посадка. Мы начинаем с мерок и разговора: как вы двигаетесь, что носите под низ, сколько времени готовы ждать.</p>
-      <p class="small">В ателье два мастера и один закройщик. Поэтому мы не берём всё подряд и не обещаем «завтра». Средний срок пошива — две недели, сложные изделия — до месяца. Ремонт и подгонка чаще всего готовы за три дня.</p>
-      <p class="small">Мы работаем с шерстью, льном, хлопком и костюмными тканями. Если ткань скользит или тянется, скажем об этом до раскроя, а не после.</p>
-    </div>
-  </section>
-
-  <section class="services" id="services">
-    <h2>Услуги и цены</h2>
-    <p class="sub">Стоимость — за работу, без ткани</p>
-    <div class="list">
-      <div class="item">
-        <span class="item__n">01</span>
-        <div><h3>Пошив по индивидуальным меркам</h3><p>Платье, брюки, юбка, пальто, жакет. Две примерки включены.</p></div>
-        <p class="item__price">от 6 500 ₽</p>
+    <div class="hero__media" aria-hidden="true">
+      <div class="hero__frame">
+        <img class="hero__layer hero__poster" src="img/form-poster.jpg" alt="" width="480" height="600" fetchpriority="high">
+        <video class="hero__layer hero__video" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="img/form-poster.jpg" width="480" height="600" tabindex="-1" disablepictureinpicture disableremoteplayback x5-playsinline>
+          <source src="img/form-loop.mp4" type="video/mp4">
+        </video>
+        <img class="hero__layer hero__fallback" alt="" width="480" height="600" decoding="async">
       </div>
-      <div class="item">
-        <span class="item__n">02</span>
-        <div><h3>Подгонка по фигуре</h3><p>Ушить, укоротить, перешить вытачки. Готово за 2–3 дня.</p></div>
-        <p class="item__price">от 900 ₽</p>
-      </div>
-      <div class="item">
-        <span class="item__n">03</span>
-        <div><h3>Ремонт одежды</h3><p>Молнии, подкладка, швы, манжеты, замена пуговиц и фурнитуры.</p></div>
-        <p class="item__price">от 400 ₽</p>
-      </div>
-      <div class="item">
-        <span class="item__n">04</span>
-        <div><h3>Перелицовка</h3><p>Новая жизнь любимому пальто: перекрой, замена подкладки, отделка.</p></div>
-        <p class="item__price">от 4 200 ₽</p>
-      </div>
-      <div class="item">
-        <span class="item__n">05</span>
-        <div><h3>Школьная и форменная форма</h3><p>Пошив и подгонка на весь класс, скидка от пяти изделий.</p></div>
-        <p class="item__price">от 3 800 ₽</p>
+      <div class="hero__cap">
+        <span><b>01</b> — Примерочная форма</span>
+        <span>Поворот 360°</span>
       </div>
     </div>
   </section>
 
-  <div class="duo">
-    <figure>
-      <img src="img/a1.jpg" alt="Готовое изделие после пошива" width="900" height="1200" loading="lazy">
-      <figcaption>Изделие после второй примерки</figcaption>
-    </figure>
-    <figure>
-      <img src="img/a3.jpg" alt="Детали кроя и отделки" width="1000" height="1000" loading="lazy">
-      <figcaption>Ручная отделка, не машинная строчка</figcaption>
-    </figure>
+  <div class="ribbon" aria-hidden="true">
+    <div class="ribbon__track">
+      <div class="ribbon__inner">
+        <span>Пошив по меркам</span><i>✦</i>
+        <span>Подгонка по фигуре</span><i>✦</i>
+        <span>Ремонт одежды</span><i>✦</i>
+        <span>Перелицовка</span><i>✦</i>
+        <span>Школьная форма</span><i>✦</i>
+      </div>
+    </div>
   </div>
 
-  <section class="quote">
-    <div class="quote__mark">“</div>
-    <div>
-      <blockquote>Платье должно сидеть так, чтобы вы о нём забыли через десять минут. Всё остальное — вопрос кроя.</blockquote>
-      <cite>Нина, закройщик ателье «Линия»</cite>
+  <section class="sec" id="about" aria-labelledby="about-title">
+    <div class="sec__inner">
+      <div class="about">
+        <div class="about__label" data-reveal>О мастерской</div>
+        <div>
+          <h2 id="about-title" class="visually-plain" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">О мастерской «Линия»</h2>
+          <p data-reveal>Хорошая вещь — это не бренд на ярлыке, а посадка. Мы начинаем с мерок и разговора: как вы двигаетесь, что носите под низ, сколько времени готовы ждать.</p>
+          <p class="small" data-reveal>В ателье два мастера и один закройщик. Поэтому мы не берём всё подряд и не обещаем «завтра». Средний срок пошива — две недели, сложные изделия — до месяца. Ремонт и подгонка чаще всего готовы за три дня.</p>
+          <p class="small" data-reveal>Мы работаем с шерстью, льном, хлопком и костюмными тканями. Если ткань скользит или тянется, скажем об этом до раскроя, а не после.</p>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="contact" id="contact">
-    <div>
-      <h2>Это демо-сайт<br>ателье «Линия»</h2>
-      <p>Здесь будет блок записи — форма или кнопка мессенджера. Контакты подключаются при запуске.</p>
+  <section class="sec" id="services" aria-labelledby="services-title">
+    <div class="sec__inner">
+      <div class="sec__head">
+        <p class="kicker" data-reveal>02 — Прайс</p>
+        <h2 id="services-title">Услуги <em>и цены</em></h2>
+        <p class="sec__note" data-reveal>Стоимость — за работу, без ткани.</p>
+      </div>
+      <div class="srv">
+        <div class="srv__row">
+          <span class="srv__n" aria-hidden="true">01</span>
+          <div>
+            <h3 class="srv__t">Пошив по индивидуальным меркам</h3>
+            <p class="srv__d">Платье, брюки, юбка, пальто, жакет. Две примерки включены.</p>
+          </div>
+          <p class="srv__price"><small>от</small><span class="srv__num">6 500</span> ₽</p>
+        </div>
+        <div class="srv__row">
+          <span class="srv__n" aria-hidden="true">02</span>
+          <div>
+            <h3 class="srv__t">Подгонка по фигуре</h3>
+            <p class="srv__d">Ушить, укоротить, перешить вытачки. Готово за 2–3 дня.</p>
+          </div>
+          <p class="srv__price"><small>от</small><span class="srv__num">900</span> ₽</p>
+        </div>
+        <div class="srv__row">
+          <span class="srv__n" aria-hidden="true">03</span>
+          <div>
+            <h3 class="srv__t">Ремонт одежды</h3>
+            <p class="srv__d">Молнии, подкладка, швы, манжеты, замена пуговиц и фурнитуры.</p>
+          </div>
+          <p class="srv__price"><small>от</small><span class="srv__num">400</span> ₽</p>
+        </div>
+        <div class="srv__row">
+          <span class="srv__n" aria-hidden="true">04</span>
+          <div>
+            <h3 class="srv__t">Перелицовка</h3>
+            <p class="srv__d">Новая жизнь любимому пальто: перекрой, замена подкладки, отделка.</p>
+          </div>
+          <p class="srv__price"><small>от</small><span class="srv__num">4 200</span> ₽</p>
+        </div>
+        <div class="srv__row">
+          <span class="srv__n" aria-hidden="true">05</span>
+          <div>
+            <h3 class="srv__t">Школьная и форменная форма</h3>
+            <p class="srv__d">Пошив и подгонка на весь класс, скидка от пяти изделий.</p>
+          </div>
+          <p class="srv__price"><small>от</small><span class="srv__num">3 800</span> ₽</p>
+        </div>
+      </div>
     </div>
   </section>
 
-  <footer>
-    <span>Ателье «Линия»</span>
-    <span>Красноярск</span>
-    <span>Демо-сайт</span>
-  </footer>
+  <section class="sec" id="work" aria-labelledby="work-title">
+    <div class="sec__inner">
+      <div class="sec__head">
+        <p class="kicker" data-reveal>03 — Инструмент</p>
+        <h2 id="work-title">Крой, мел <em>и точность</em></h2>
+        <p class="sec__note" data-reveal>Ножницы, мел, булавки и утюг. Половина результата — подготовка.</p>
+      </div>
+      <figure class="plate">
+        <div class="plate__fig">
+          <img src="img/tools.png" alt="Стопка тканей, портновские ножницы, мел и пуговицы на светлом столе" width="1400" height="800" loading="lazy">
+        </div>
+        <figcaption><span>Рабочий стол закройщика</span><span>Ткань · ножницы · мел</span></figcaption>
+      </figure>
+      <div class="duo">
+        <figure>
+          <img src="img/spools.png" alt="Катушки ниток — терракотовая, кремовая и графитовая — и портновская игла на светлом столе" width="1000" height="1000" loading="lazy">
+          <figcaption>Нитки в тон и игла для ручной отделки</figcaption>
+        </figure>
+        <figure>
+          <img src="img/a3.jpg" alt="Детали кроя и отделки" width="1000" height="1000" loading="lazy">
+          <figcaption>Ручная отделка, не машинная строчка</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
 
-</div>
+  <section class="sec quote-sec" aria-label="Цитата">
+    <div class="sec__inner">
+      <div class="quote-grid">
+        <figure>
+          <img src="img/a1.jpg" alt="Готовое изделие после пошива" width="900" height="1200" loading="lazy">
+          <figcaption>Изделие после второй примерки</figcaption>
+        </figure>
+        <div class="quote">
+          <span class="quote__mark" aria-hidden="true">“</span>
+          <blockquote>Платье должно сидеть так, чтобы вы о нём забыли через десять минут. Всё остальное — вопрос кроя.</blockquote>
+          <cite>Нина, закройщик ателье «Линия»</cite>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec book" id="contact" aria-labelledby="contact-title">
+    <div class="sec__inner">
+      <div class="book-grid">
+        <div class="book__body">
+          <p class="kicker" data-reveal>04 — Запись</p>
+          <h2 id="contact-title">Это демо-сайт <em>ателье «Линия»</em></h2>
+          <p class="book__lead" data-reveal>Здесь будет блок записи — форма или кнопка мессенджера. Контакты подключаются при запуске.</p>
+          <dl class="facts">
+            <div data-reveal><dt>Пошив</dt><dd>Средний срок — две недели, сложные изделия — до месяца.</dd></div>
+            <div data-reveal><dt>Ремонт</dt><dd>Подгонка и мелкий ремонт чаще всего за три дня.</dd></div>
+            <div data-reveal><dt>Мастера</dt><dd>Два мастера и один закройщик. Две примерки включены.</dd></div>
+            <div data-reveal><dt>Ткани</dt><dd>Шерсть, лён, хлопок, костюмные ткани. Свои или ваши.</dd></div>
+          </dl>
+        </div>
+        <figure class="book__fig">
+          <img src="img/a2.jpg" alt="Ателье за работой: крой и подгонка по фигуре" width="1000" height="1250" loading="lazy">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <span class="foot__mark">Ателье «Линия»</span>
+  <span>Красноярск</span>
+  <span>Демо-сайт</span>
+  <span>© 2026</span>
+</footer>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var video = document.querySelector('.hero__video');
+  var fallback = document.querySelector('.hero__fallback');
+  var fallbackOn = false;
+  var videoOn = false;
+  var bootAt = Date.now();
+  var lastTry = 0;
+
+  function isPlaying(){
+    return !!video && !video.paused && !video.ended && video.readyState >= 2 && video.currentTime > 0;
+  }
+  function setFallback(on){
+    if (on === fallbackOn || !fallback) return;
+    fallbackOn = on;
+    if (on) {
+      if (!fallback.getAttribute('src')) fallback.src = 'img/form-loop.webp';
+      fallback.classList.add('is-on');
+    } else {
+      fallback.classList.remove('is-on');
+    }
+  }
+  function setVideo(on){
+    if (on === videoOn || !video) return;
+    videoOn = on;
+    video.classList.toggle('is-on', on);
+    if (on) setFallback(false);
+  }
+  function tryPlay(){
+    if (!video || isPlaying()) return;
+    lastTry = Date.now();
+    try {
+      video.muted = true;
+      video.defaultMuted = true;
+      video.setAttribute('muted', '');
+    } catch (e) {}
+    var p = video.play();
+    if (p && p.catch) p.catch(function(){});
+  }
+  function tick(){
+    if (!video) return;
+    if (isPlaying()) { setVideo(true); return; }
+    if (videoOn) setVideo(false);
+    if (!fallbackOn && Date.now() - bootAt > 650) setFallback(true);
+    if (Date.now() - lastTry > 2000) tryPlay();
+  }
+  if (video) {
+    video.addEventListener('playing', function(){ if (isPlaying()) setVideo(true); });
+    video.addEventListener('timeupdate', function(){ if (isPlaying()) setVideo(true); });
+    video.addEventListener('pause', function(){ if (!isPlaying()) setVideo(false); });
+    video.addEventListener('error', function(){ setVideo(false); setFallback(true); }, true);
+    tryPlay();
+    document.addEventListener('visibilitychange', function(){
+      if (!document.hidden) { tryPlay(); try { video.play().catch(function(){}); } catch (e) {} }
+    });
+    window.addEventListener('pageshow', tryPlay);
+    window.addEventListener('touchstart', function(){ if (!isPlaying()) tryPlay(); }, { passive: true });
+    window.addEventListener('pointerdown', function(){ if (!isPlaying()) tryPlay(); }, { passive: true });
+    window.addEventListener('click', function(){ if (!isPlaying()) tryPlay(); });
+    window.setInterval(tick, 350);
+    tick();
+  }
+
+  /* шапка + прогресс */
+  var top = document.querySelector('.top');
+  var bar = document.querySelector('.top__bar');
+  function onScroll(){
+    var y = window.scrollY || window.pageYOffset || 0;
+    if (top) top.classList.toggle('is-scrolled', y > 40);
+    if (bar) {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, Math.max(0, y / max)) : 0) + ')';
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
+
+  var gsap = window.gsap, ST = window.ScrollTrigger;
+  if (reduce || !gsap || !ST) return;
+  gsap.registerPlugin(ST);
+
+  /* плавный скролл */
+  var lenis = null;
+  if (window.Lenis) {
+    document.documentElement.classList.add('lenis');
+    lenis = new window.Lenis({ duration: 1.15, smoothWheel: true, wheelMultiplier: 0.95, touchMultiplier: 1.4 });
+    lenis.on('scroll', ST.update);
+    gsap.ticker.add(function(t){ lenis.raf(t * 1000); });
+    gsap.ticker.lagSmoothing(0);
+    Array.prototype.forEach.call(document.querySelectorAll('a[href^="#"]'), function(a){
+      a.addEventListener('click', function(e){
+        var id = a.getAttribute('href');
+        if (!id || id.length < 2) return;
+        var target = document.querySelector(id);
+        if (!target) return;
+        e.preventDefault();
+        lenis.scrollTo(target, { offset: -64, duration: 1.25 });
+      });
+    });
+  }
+
+  function splitWords(el){
+    var out = [];
+    (function walk(node){
+      var n = node.firstChild;
+      while (n) {
+        var next = n.nextSibling;
+        if (n.nodeType === 3) {
+          var parts = n.textContent.split(/(\s+)/);
+          var frag = document.createDocumentFragment();
+          parts.forEach(function(p){
+            if (!p) return;
+            if (/^\s+$/.test(p)) { frag.appendChild(document.createTextNode(p)); return; }
+            var s = document.createElement('span');
+            s.className = 'w';
+            s.textContent = p;
+            out.push(s);
+            frag.appendChild(s);
+          });
+          node.replaceChild(frag, n);
+        } else if (n.nodeType === 1 && n.tagName !== 'BR') {
+          walk(n);
+        }
+        n = next;
+      }
+    })(el);
+    return out;
+  }
+  function fmt(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+
+  /* фон: параллакс */
+  var bg = document.querySelector('.bg');
+  if (bg) gsap.to(bg, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: document.body, start: 'top top', end: 'bottom bottom', scrub: true } });
+
+  /* герой: вход */
+  var heroItems = Array.prototype.slice.call(document.querySelectorAll('.hero [data-enter]')).filter(function(el){
+    return !el.classList.contains('hero__line');
+  });
+  var heroWords = [];
+  Array.prototype.forEach.call(document.querySelectorAll('.hero__line'), function(l){
+    heroWords = heroWords.concat(splitWords(l));
+  });
+  gsap.set(heroItems, { opacity: 0, y: 26 });
+  if (heroWords.length) gsap.set(heroWords, { opacity: 0, yPercent: 115 });
+  gsap.set('.hero__media', { opacity: 0, y: 34, scale: 0.96 });
+  var intro = gsap.timeline({ delay: 0.12, defaults: { ease: 'power3.out' } });
+  intro.to('.hero__media', { opacity: 1, y: 0, scale: 1, duration: 1.5, ease: 'power3.out' }, 0)
+       .to(heroWords, { opacity: 1, yPercent: 0, duration: 1.05, stagger: 0.085 }, 0.16)
+       .to(heroItems, { opacity: 1, y: 0, duration: 0.9, stagger: 0.08 }, 0.5);
+
+  /* герой: параллакс при прокрутке */
+  var hero = document.querySelector('.hero');
+  if (hero) {
+    gsap.to('.hero__media', { yPercent: 12, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
+    gsap.to('.hero__text', { yPercent: -6, opacity: 0.3, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
+  }
+
+  /* бегущая лента */
+  var track = document.querySelector('.ribbon__track');
+  if (track) {
+    var first = track.querySelector('.ribbon__inner');
+    if (first) {
+      var clone = first.cloneNode(true);
+      clone.setAttribute('aria-hidden', 'true');
+      track.appendChild(clone);
+      gsap.to(track, { xPercent: -50, duration: 30, ease: 'none', repeat: -1 });
+    }
+  }
+
+  /* заголовки секций по словам */
+  Array.prototype.forEach.call(document.querySelectorAll('.sec__head h2, .book__body h2'), function(h){
+    var words = splitWords(h);
+    if (!words.length) return;
+    gsap.set(words, { opacity: 0, yPercent: 70 });
+    gsap.to(words, { opacity: 1, yPercent: 0, duration: 1, ease: 'power3.out', stagger: 0.07, scrollTrigger: { trigger: h, start: 'top 86%', once: true } });
+  });
+
+  /* обычные появления */
+  gsap.set('[data-reveal]', { opacity: 0, y: 26 });
+  ST.batch('[data-reveal]', {
+    start: 'top 92%', once: true,
+    onEnter: function(b){ gsap.to(b, { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out', stagger: 0.1 }); }
+  });
+
+  /* прайс: строки + счётчики */
+  Array.prototype.forEach.call(document.querySelectorAll('.srv__num'), function(el){
+    var val = parseInt(el.textContent.replace(/\D/g, ''), 10);
+    if (!val) return;
+    el.setAttribute('data-val', String(val));
+    el.textContent = fmt(val);
+  });
+  gsap.set('.srv__row', { opacity: 0, y: 42 });
+  ST.batch('.srv__row', {
+    start: 'top 90%', once: true,
+    onEnter: function(rows){
+      gsap.to(rows, { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out', stagger: 0.12 });
+      rows.forEach(function(row){
+        var num = row.querySelector('.srv__num');
+        if (!num) return;
+        var val = parseInt(num.getAttribute('data-val'), 10) || 0;
+        var obj = { v: 0 };
+        gsap.to(obj, { v: val, duration: 1.2, ease: 'power2.out', delay: 0.15, onUpdate: function(){ num.textContent = fmt(Math.round(obj.v)); } });
+      });
+    }
+  });
+
+  /* картинки-«шторки» + параллакс */
+  function revealClip(sel, dir){
+    Array.prototype.forEach.call(document.querySelectorAll(sel), function(fig){
+      var img = fig.querySelector('img');
+      var from = dir === 'right' ? 'inset(0% 100% 0% 0%)' : 'inset(0% 0% 100% 0%)';
+      gsap.set(fig, { clipPath: from });
+      if (img) gsap.set(img, { scale: 1.14 });
+      ST.create({ trigger: fig, start: 'top 86%', once: true, onEnter: function(){
+        var tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+        tl.to(fig, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.25, ease: 'power3.inOut' }, 0);
+        if (img) tl.to(img, { scale: 1, duration: 1.7 }, 0);
+      }});
+    });
+  }
+  revealClip('.plate__fig', 'up');
+  revealClip('.duo figure', 'up');
+  revealClip('.quote-grid figure', 'right');
+  revealClip('.book__fig', 'up');
+
+  /* лёгкий параллакс внутри широкой плашки */
+  var plateImg = document.querySelector('.plate__fig img');
+  if (plateImg) gsap.fromTo(plateImg, { yPercent: -4 }, { yPercent: 4, ease: 'none', scrollTrigger: { trigger: '.plate', start: 'top bottom', end: 'bottom top', scrub: true } });
+  var quoteMark = document.querySelector('.quote__mark');
+  if (quoteMark) gsap.fromTo(quoteMark, { y: 26, rotate: -6 }, { y: -18, rotate: 4, ease: 'none', scrollTrigger: { trigger: '.quote-sec', start: 'top bottom', end: 'bottom top', scrub: true } });
+
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ ST.refresh(); });
+  window.addEventListener('load', function(){ ST.refresh(); });
+})();
+</script>
 </body>
 </html>
